@@ -5,7 +5,7 @@ argument-hint: opcional - todo, o un nivel (principiante, intermedio, avanzado)
 
 Argumentos recibidos: $ARGUMENTS
 
-Sigue estos pasos en orden. ruff y bandit estan en .venv (Scripts/ en Windows, bin/ en Linux y Mac); si no, usa los del PATH.
+Sigue estos pasos en orden. ruff y bandit estan en .venv (Scripts/ en Windows, bin/ en Linux y Mac); si no, usa los del PATH. Si falta alguno, NO sigas todavia: pregunta a la persona si quiere que los instales con pip install ruff bandit (en su entorno virtual si tiene uno). Instalalos solo si responde que si; si dice que no, explica como hacerlo ella y para.
 
 1. Lista de archivos: si el argumento es todo, usa todos los .py del proyecto, ignorando venv, .venv, env, __pycache__, build y dist. Si no, usa los preparados para commit con: git diff --cached --name-only --diff-filter=ACM -- '*.py'. Si no hay ninguno preparado, usa los modificados segun git status y avisa de ello.
 2. Calcula el hash sha256 de cada archivo.

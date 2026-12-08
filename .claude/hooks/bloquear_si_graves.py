@@ -225,7 +225,7 @@ def main():
     if not ruff or not bandit:
         sys.stderr.write(
             "Aviso: faltan ruff o bandit, asi que no se revisa nada. "
-            "Instalalos con: pip install -r requirements.txt\n"
+            "Instalalos con: pip install ruff bandit\n"
         )
         return 0
 

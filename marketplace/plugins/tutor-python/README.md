@@ -31,7 +31,7 @@ O, con una copia local del repositorio, sustituye `RzkRepo/tutor-python` por `./
 ## Requisitos en tu proyecto
 
 1. Python 3 y, en el entorno de tu proyecto, ruff y bandit: `pip install ruff bandit`.
-   Si faltan, el hook avisa y **no bloquea** nada.
+   Si faltan, el hook avisa y **no bloquea** nada, y `/tutor-python:revisar` te pregunta si quieres que los instale (solo lo hace si dices que sí).
 2. Que tu proyecto sea un repositorio git (`git init`).
 3. Añade `informes/` a tu `.gitignore`.
 
