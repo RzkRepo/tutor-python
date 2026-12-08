@@ -110,7 +110,7 @@ Tutor_python/
 ├── ejemplos/ejemplo_defectos.py           🐛 archivo con defectos a propósito (para la demo)
 ├── marketplace/plugins/tutor-python/      🎁 el plugin empaquetado (+ su README)
 ├── plan-b/                                🛟 informe ya generado, por si la demo falla
-├── informes/                              (se crea al usar /revisar; no se sube a git)
+├── informes/                              (revision.html, revision.md…; se crea con /revisar, no se sube a git)
 └── requirements.txt                       ruff y bandit
 ```
 
@@ -199,7 +199,7 @@ En Linux/Mac: `.venv/bin/...` y `chmod +x .githooks/pre-commit`.
 
 | Comando | Qué hace |
 |---|---|
-| `/revisar` | Revisa los archivos preparados con `git add` y crea el informe |
+| `/revisar` | Revisa los archivos preparados con `git add` y crea el informe (`revision.html` y `revision.md`) |
 | `/revisar todo` | Revisa todos los `.py` del proyecto |
 | `/revisar intermedio` | Cambia el nivel de exigencia (`principiante` por defecto) |
 | `/tutor-python:explicar <archivo o función>` | 🎓 Explica el código línea a línea, adaptado a tu nivel |
@@ -265,6 +265,17 @@ Un **único archivo** (`informes/revision.html`), sin librerías ni internet: se
 6. 🔎 **Todos los hallazgos** plegados bajo *Ver todos*, con **filtros** por gravedad, categoría y origen.
 7. 🧭 **Mejoras generales** del proyecto.
 8. 💪 **Mensaje de ánimo** final.
+
+### 📤 Exportar: PDF y Markdown
+
+El informe se puede llevar a otros sitios con un clic, sin instalar nada:
+
+| Formato | Cómo | Para qué |
+|---|---|---|
+| 📄 **PDF** | Botón **«🖨️ Guardar como PDF»** del informe (abre la impresión del navegador; elige *Guardar como PDF*) | Entregarlo o imprimirlo. Despliega todos los hallazgos y oculta filtros y botones |
+| 📝 **Markdown** | Botón **«📝 Descargar Markdown»**, o directamente el archivo `informes/revision.md` | Pegarlo en un issue, un README, una wiki o unas notas |
+
+El `.md` se genera junto al HTML con el mismo contenido: puntuación, lo positivo, las tres acciones (con casillas), resumen, cada hallazgo con su antes y después, y las mejoras generales.
 
 Cada hallazgo es una tarjeta con *qué pasa*, *por qué importa*, **antes / después** y *para aprender más*. Los términos técnicos (`docstring`, `PEP 8`, `except`…) muestran una **explicación emergente** al pasar el ratón o tocarlos. Se adapta al móvil y, al imprimir, despliega todos los hallazgos.
 
@@ -370,6 +381,7 @@ Construirlo y *probarlo de verdad* destapó cosas que el plan no decía:
 | Informe caducado | El portero avisa en una línea y no se fía de él |
 | Copia limpia del proyecto | Con un entorno nuevo, el commit se detiene igual |
 | Informe HTML | Probado en el navegador: filtros, glosario y vista móvil sin desbordes |
+| Exportación | Se genera `revision.md` con el mismo contenido (bloques de código incluidos); el HTML trae los botones de PDF y Markdown |
 | Plugin | `claude plugin validate` correcto; **instalado desde GitHub** y habilitado |
 
 ---

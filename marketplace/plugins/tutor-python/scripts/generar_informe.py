@@ -1,4 +1,4 @@
-"""Genera informes/revision.html a partir de informes/hallazgos.json.
+"""Genera informes/revision.html y informes/revision.md a partir de informes/hallazgos.json.
 
 Para que sirve: convierte el resultado de la revision en un unico archivo HTML,
 sin librerias externas, que se abre con doble clic en cualquier navegador.
@@ -18,6 +18,7 @@ RAIZ = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path.cwd())
 ENTRADA = RAIZ / "informes" / "hallazgos.json"
 HISTORIAL = RAIZ / "informes" / "historial.json"
 SALIDA = RAIZ / "informes" / "revision.html"
+SALIDA_MD = RAIZ / "informes" / "revision.md"
 
 GRAVEDADES = ("alta", "media", "baja")
 CATEGORIAS = ("legibilidad", "nombres", "comentarios", "errores", "seguridad")
@@ -211,6 +212,10 @@ def construir_html(datos, historial):
   <h1>Revisión de tu código Python</h1>
   <p class="meta">{esc(datos['fecha'])} · nivel {esc(datos['nivel'])}</p>
   <ul class="archivos">{archivos}</ul>
+  <div class="exportar">
+    <button type="button" class="boton" onclick="window.print()">🖨️ Guardar como PDF</button>
+    <a class="boton enlace" href="revision.md" download>📝 Descargar Markdown</a>
+  </div>
 </header>
 
 <section class="panel puntuacion">
@@ -243,6 +248,58 @@ def construir_html(datos, historial):
 </main><script>{JS}</script></body></html>"""
 
 
+def bloque_codigo(codigo):
+    """Bloque de codigo con una valla mas larga que cualquier ``` que contenga el texto."""
+    valla = "```"
+    while valla in str(codigo):
+        valla += "`"
+    return f"{valla}python\n{str(codigo).rstrip()}\n{valla}"
+
+
+def construir_markdown(datos):
+    """Version en Markdown del informe, con el mismo contenido que el HTML."""
+    hallazgos = datos["hallazgos"]
+    por_id = {h["id"]: h for h in hallazgos}
+    resumen = datos["resumen"]
+    icono = {"alta": "🔴", "media": "🟠", "baja": "🟢"}
+    lineas = [
+        "# Revisión de tu código Python", "",
+        f"**Fecha:** {datos['fecha']} · **Nivel:** {datos['nivel']} · **Puntuación:** {datos['puntuacion']}/100", "",
+        "**Archivos revisados:**", "",
+        *[f"- `{a['ruta']}`" for a in datos["archivos"]], "",
+        "## 🌱 Lo que has hecho bien", "",
+        *([f"- {p}" for p in datos["positivos"]] or ["- Sigue así."]), "",
+        "## 🎯 Tus tres acciones prioritarias", "",
+    ]
+    for i in datos["acciones_prioritarias"]:
+        h = por_id.get(i)
+        if h:
+            lineas.append(f"- [ ] **{h['id']}** · {h['que_pasa']} (`{h['archivo']}`, línea {h['linea']})")
+    if not datos["acciones_prioritarias"]:
+        lineas.append("No hay acciones prioritarias: ¡todo en orden!")
+    lineas += ["", "## 📊 Resumen", "",
+               "| Gravedad | Hallazgos |", "|---|---|",
+               *[f"| {icono[g]} {ETIQUETA_GRAVEDAD[g]} | {resumen[g]} |" for g in GRAVEDADES], "",
+               "## 🔎 Todos los hallazgos", ""]
+    for h in hallazgos:
+        codigo = f" ({h['codigo_herramienta']})" if h["codigo_herramienta"] else ""
+        lineas += [
+            f"### {icono[h['gravedad']]} {h['id']} · {ETIQUETA_GRAVEDAD[h['gravedad']]} · {h['categoria']}", "",
+            f"`{h['archivo']}` · línea {h['linea']} · origen: {h['origen']}", "",
+            f"**Qué pasa:** {h['que_pasa']}", "",
+            f"**Por qué importa:** {h['por_que_importa']}", "",
+            "**Antes:**", "", bloque_codigo(h["codigo_antes"]), "",
+            "**Después:**", "", bloque_codigo(h["codigo_despues"]), "",
+            f"**Para aprender más:** {h['para_aprender_mas']}{codigo}", "",
+        ]
+    if not hallazgos:
+        lineas += ["No se ha encontrado ningún hallazgo.", ""]
+    lineas += ["## 🧭 Mejoras generales del proyecto", "",
+               *([f"- {m}" for m in datos["mejoras_generales"]] or ["- Nada que añadir por ahora."]), "",
+               "---", "", f"*{mensaje_animo(datos['puntuacion'], resumen['alta'])}*", ""]
+    return "\n".join(lineas)
+
+
 CSS = """
 :root{--alta:#d64545;--media:#e8892b;--baja:#2a9d8f;--fondo:#f5f7fb;--tinta:#1f2937;--suave:#6b7280}
 *{box-sizing:border-box}
@@ -269,13 +326,14 @@ pre{margin:0;background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 12
 .contadores{display:flex;gap:12px;flex-wrap:wrap}
 .cont{border-radius:14px;color:#fff;padding:10px 20px;display:flex;flex-direction:column;align-items:center;min-width:100px}.cont strong{font-size:1.8rem;line-height:1.1}
 .barra{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e5e7eb;margin-top:14px}.seg{display:block;height:100%}
+.exportar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.enlace{text-decoration:none;display:inline-block}
 .boton{background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:1rem;cursor:pointer}
 .oculto{display:none}.filtros{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.filtros select{font:inherit;padding:4px 8px;border-radius:8px}
 .animo{text-align:center;margin-top:32px;font-size:1.1rem;color:var(--suave)}
 .gl{border-bottom:2px dotted var(--media);cursor:help;position:relative}
 .gl:hover::after,.gl:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:5;width:240px;background:var(--tinta);color:#fff;padding:8px 10px;border-radius:8px;font-size:.85rem;line-height:1.4}
 @media(max-width:600px){.puntuacion,.antes-despues{grid-template-columns:1fr}.ubic{margin-left:0;width:100%}}
-@media print{body{background:#fff}.boton,.filtros,.check{display:none}#todos{display:block!important}.card,.panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+@media print{body{background:#fff}.boton,.exportar,.filtros,.check{display:none}#todos{display:block!important}.card,.panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
 """
 
 JS = """
@@ -300,7 +358,9 @@ def main():
         return 1
     SALIDA.parent.mkdir(exist_ok=True)
     SALIDA.write_text(construir_html(datos, historial), encoding="utf-8")
+    SALIDA_MD.write_text(construir_markdown(datos), encoding="utf-8")
     print(f"Informe creado: {SALIDA}")
+    print(f"Version Markdown: {SALIDA_MD}")
     return 0
 
 

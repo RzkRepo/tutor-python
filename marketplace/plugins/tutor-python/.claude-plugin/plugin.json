@@ -1,6 +1,6 @@
 {
   "name": "tutor-python",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Revisa tu codigo Python con ruff y bandit, te explica los problemas con palabras sencillas y detiene los commits con fallos graves. Pensado para quien empieza a programar.",
   "author": { "name": "Tutor Python" },
   "keywords": ["python", "principiantes", "revision", "ruff", "bandit"]

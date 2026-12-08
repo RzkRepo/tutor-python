@@ -9,13 +9,17 @@ te explica los problemas con palabras sencillas y detiene los commits con fallos
 |---|---|
 | Skill `criterios-python` | Los criterios de revisión (legibilidad, nombres, comentarios, errores típicos, seguridad) |
 | Agente `revisor-python` | Revisa los archivos en modo solo lectura y devuelve los hallazgos |
-| `/tutor-python:revisar` | Lanza la revisión y crea `informes/revision.html` |
+| `/tutor-python:revisar` | Lanza la revisión y crea `informes/revision.html` y `informes/revision.md` |
 | `/tutor-python:explicar` | Explica un archivo o función línea a línea |
 | `/tutor-python:ejercicio` | Propone un reto sobre tus problemas más repetidos |
 | `/tutor-python:corregir H1` | Arregla un hallazgo, explicando el cambio y pidiendo confirmación |
 | Hook de Claude Code | Si Claude hace un commit con problemas graves, se detiene |
 
 Los comandos de un plugin llevan delante el nombre del plugin (`/tutor-python:revisar`).
+
+## Exportar el informe
+
+En `informes/revision.html` hay dos botones: **Guardar como PDF** (usa la impresión del navegador) y **Descargar Markdown**. El archivo `informes/revision.md` se crea siempre junto al HTML.
 
 ## Instalación
 

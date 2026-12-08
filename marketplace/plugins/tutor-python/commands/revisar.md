@@ -13,5 +13,5 @@ Sigue estos pasos en orden. ruff y bandit estan en .venv del proyecto (Scripts/ 
 4. Llama al agente revisor-python pasandole la lista con hashes, los resultados de ruff y bandit, y el nivel (principiante si no se indica).
 5. Comprueba que su respuesta es un JSON valido con todos los campos (fecha, nivel, archivos, resumen, puntuacion, hallazgos, positivos, mejoras_generales, acciones_prioritarias) y guardala en informes/hallazgos.json. Si no es valido, pidele una vez que lo corrija.
 6. Anade la fecha y la puntuacion a informes/historial.json (una lista de objetos con fecha y puntuacion; creala si no existe).
-7. Ejecuta: python "${CLAUDE_PLUGIN_ROOT}/scripts/generar_informe.py" (desde la raiz del proyecto) para crear informes/revision.html.
+7. Ejecuta: python "${CLAUDE_PLUGIN_ROOT}/scripts/generar_informe.py" (desde la raiz del proyecto) para crear informes/revision.html y su version informes/revision.md (exportables a PDF y Markdown).
 8. Borra los JSON temporales de ruff y bandit y resume en pocas lineas: hallazgos por gravedad, puntuacion y las tres acciones prioritarias.
