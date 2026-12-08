@@ -1,0 +1,3 @@
+#!/bin/sh
+# Hook de git: revisa los archivos Python preparados antes de cada commit
+python .claude/hooks/bloquear_si_graves.py --desde-git

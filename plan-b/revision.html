@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de código Python</title>
+<style>
+:root{--alta:#d64545;--media:#e8892b;--baja:#2a9d8f;--fondo:#f5f7fb;--tinta:#1f2937;--suave:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 56px}
+h1{margin:.2em 0}h2{margin:1.6em 0 .6em}h4{margin:.9em 0 .2em;font-size:.85rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.meta,.nota{color:var(--suave);font-size:.9rem}.archivos{color:var(--suave);padding-left:1.2em;margin:.3em 0}
+.panel{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:18px 22px;margin:18px 0}
+.puntuacion{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.anillo{width:130px}.anillo .fondo{fill:none;stroke:#e5e7eb;stroke-width:12}
+.anillo .valor{fill:none;stroke:var(--baja);stroke-width:12;stroke-linecap:round}.anillo .numero{font-size:34px;font-weight:700;fill:var(--tinta)}
+.grafica{width:100%;max-width:340px}.grafica .eje{stroke:#d1d5db}.grafica .trazo{fill:none;stroke:var(--baja);stroke-width:3}.grafica circle{fill:var(--baja)}
+.bien{border-left:6px solid var(--baja)}
+.grid{display:grid;gap:16px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:16px 20px;border-left:6px solid var(--baja)}
+.card.g-alta{border-left-color:var(--alta)}.card.g-media{border-left-color:var(--media)}.card.destacada{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.card header{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ubic{color:var(--suave);font-size:.85rem;margin-left:auto}
+.badge{color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.b-alta{background:var(--alta)}.b-media{background:var(--media)}.b-baja{background:var(--baja)}
+.chip{background:#eef1f6;border-radius:999px;padding:2px 10px;font-size:.8rem}.chip-o{background:#e6f4f2}
+.antes-despues{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre{margin:0;background:#111827;color:#e5e7eb;border-radius:10px;padding:10px 12px;overflow:auto;font-size:.85rem}
+.tool{color:var(--suave);font-size:.85rem}.check{font-size:.85rem}
+.contadores{display:flex;gap:12px;flex-wrap:wrap}
+.cont{border-radius:14px;color:#fff;padding:10px 20px;display:flex;flex-direction:column;align-items:center;min-width:100px}.cont strong{font-size:1.8rem;line-height:1.1}
+.barra{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#e5e7eb;margin-top:14px}.seg{display:block;height:100%}
+.boton{background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:1rem;cursor:pointer}
+.oculto{display:none}.filtros{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.filtros select{font:inherit;padding:4px 8px;border-radius:8px}
+.animo{text-align:center;margin-top:32px;font-size:1.1rem;color:var(--suave)}
+.gl{border-bottom:2px dotted var(--media);cursor:help;position:relative}
+.gl:hover::after,.gl:focus::after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:5;width:240px;background:var(--tinta);color:#fff;padding:8px 10px;border-radius:8px;font-size:.85rem;line-height:1.4}
+@media(max-width:600px){.puntuacion,.antes-despues{grid-template-columns:1fr}.ubic{margin-left:0;width:100%}}
+@media print{body{background:#fff}.boton,.filtros,.check{display:none}#todos{display:block!important}.card,.panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+</style></head><body><main>
+<header class="cabecera">
+  <h1>Revisión de tu código Python</h1>
+  <p class="meta">2026-12-08T12:10:03 · nivel principiante</p>
+  <ul class="archivos"><li>ejemplos/ejemplo_defectos.py</li></ul>
+</header>
+
+<section class="panel puntuacion">
+  <div><svg viewBox="0 0 120 120" class="anillo" role="img" aria-label="Puntuación 57 de 100"><circle cx="60" cy="60" r="52" class="fondo"/><circle cx="60" cy="60" r="52" class="valor" stroke-dasharray="186.2 326.7" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" class="numero">57</text></svg><p class="nota">Puntuación de 0 a 100</p></div>
+  <div><svg viewBox="0 0 320 110" role="img" aria-label="Tu primera revisión: aquí empieza tu evolución" class="grafica"><line x1="14" y1="96" x2="306" y2="96" class="eje"/><polyline points="160.0,49.3" class="trazo"/><circle cx="160.0" cy="49.3" r="4"><title>57 puntos</title></circle></svg><p class="nota">Tu primera revisión: aquí empieza tu evolución</p></div>
+</section>
+
+<section class="panel bien"><h2>🌱 Lo que has hecho bien</h2><ul><li>El bucle for recorre la lista de forma clara y sencilla.</li><li>El bloque if/else es facil de leer y la logica de duplicar valores mayores que 10 se entiende.</li><li>Los nombres total, resultado y media son descriptivos.</li><li>El codigo esta bien sangrado y es corto, lo que facilita la revision.</li></ul></section>
+
+<section><h2>🎯 Tus tres acciones prioritarias</h2><div class="grid">
+<article class="card destacada g-alta" data-g="alta" data-c="seguridad" data-o="bandit">
+  <header>
+    <span class="badge b-alta">Importante</span>
+    <span class="chip">seguridad</span>
+    <span class="chip chip-o">bandit</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 3</span>
+    <label class="check"><input type="checkbox"> Hecho</label>
+  </header>
+  <h4>Qué pasa</h4><p>La contraseña &#x27;1234&#x27; esta escrita directamente en el codigo, en la variable password. Ademas es una contraseña muy facil de adivinar y la variable no se usa en ninguna parte.</p>
+  <h4>Por qué importa</h4><p>Cualquiera que vea el archivo (o el repositorio si lo subes a internet) conoce la contraseña. Aunque la borres despues, puede quedar en el historial.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>password = &#x27;1234&#x27;</code></pre></div>
+    <div><h4>Después</h4><pre><code>import os
+
+password = os.environ.get(&#x27;APP_PASSWORD&#x27;)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Guarda las claves fuera del codigo, por ejemplo en <span class="gl" tabindex="0" data-tip="Valores guardados fuera del codigo, en tu sistema, ideales para claves y secretos.">variables de entorno</span> (os.environ) o en un archivo .env que no se sube al repositorio. Si la variable no se usa, simplemente borrala. <span class="tool">(B105)</span></p>
+</article>
+<article class="card destacada g-alta" data-g="alta" data-c="errores" data-o="ia">
+  <header>
+    <span class="badge b-alta">Importante</span>
+    <span class="chip">errores</span>
+    <span class="chip chip-o">ia</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 19</span>
+    <label class="check"><input type="checkbox"> Hecho</label>
+  </header>
+  <h4>Qué pasa</h4><p>La media se calcula dividiendo entre len(datos). Si la lista llega vacia, len(datos) vale 0 y Python lanza <span class="gl" tabindex="0" data-tip="El error de Python al dividir entre cero.">ZeroDivisionError</span>, que rompe el programa.</p>
+  <h4>Por qué importa</h4><p>Una funcion debe comportarse bien con <span class="gl" tabindex="0" data-tip="Situaciones extremas: lista vacia, cero, texto en lugar de numero...">casos limite</span> como una lista vacia. Si no, el programa se cae en el momento menos esperado.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>media = total / len(datos)</code></pre></div>
+    <div><h4>Después</h4><pre><code>if not datos:
+    return []
+media = total / len(datos)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Antes de dividir, pregunta: puede el divisor ser cero? Piensa siempre en que pasa con listas vacias, textos vacios y el numero 0. </p>
+</article>
+<article class="card destacada g-media" data-g="media" data-c="errores" data-o="ruff">
+  <header>
+    <span class="badge b-media">A mejorar</span>
+    <span class="chip">errores</span>
+    <span class="chip chip-o">ruff</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 17</span>
+    <label class="check"><input type="checkbox"> Hecho</label>
+  </header>
+  <h4>Qué pasa</h4><p>El bloque <span class="gl" tabindex="0" data-tip="El bloque que decide que hacer cuando ocurre un error.">except</span> no indica que tipo de error espera y ademas solo hace pass, es decir, se traga el error en silencio. Bandit (B110) y ruff (S110) avisan de lo mismo. Ademas, si int(total) fallara, la variable valor no existiria y la linea print(valor, media) daria otro error. Por cierto, int(total) es innecesario porque total ya es un numero.</p>
+  <h4>Por qué importa</h4><p>Si algo falla, nadie se entera y el fallo real aparece mas tarde, en otro sitio, y es dificil de encontrar. Un <span class="gl" tabindex="0" data-tip="El bloque que decide que hacer cuando ocurre un error.">except</span> sin tipo tambien captura errores que no esperabas, como cuando pulsas Ctrl+C.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>try:
+    valor = int(total)
+except:
+    pass</code></pre></div>
+    <div><h4>Después</h4><pre><code>try:
+    valor = int(total)
+except (ValueError, OverflowError):
+    valor = 0  # valor por defecto si total no se puede convertir</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Captura solo el error concreto que esperas (por ejemplo ValueError) y decide que hacer: dar un valor por defecto, avisar con un mensaje o volver a lanzar el error. Nunca lo ignores sin decir por que. <span class="tool">(E722)</span></p>
+</article></div></section>
+
+<section class="panel"><h2>📊 Resumen</h2>
+  <div class="contadores"><div class="cont b-alta"><strong>2</strong><span>Importante</span></div><div class="cont b-media"><strong>2</strong><span>A mejorar</span></div><div class="cont b-baja"><strong>3</strong><span>Detalle</span></div></div><div class="barra"><span class="seg b-alta" style="width:28.6%" title="alta: 2"></span><span class="seg b-media" style="width:28.6%" title="media: 2"></span><span class="seg b-baja" style="width:42.9%" title="baja: 3"></span></div></section>
+
+<section><h2>🔎 Todos los hallazgos</h2>
+  <button id="ver-todos" class="boton" aria-expanded="false">Ver todos (7)</button>
+  <div id="todos" class="oculto">
+    <div class="filtros">
+      <label>Gravedad <select data-filtro="g"><option value="">todas</option><option value="alta">alta</option><option value="media">media</option><option value="baja">baja</option></select></label>
+      <label>Categoría <select data-filtro="c"><option value="">todas</option><option value="legibilidad">legibilidad</option><option value="nombres">nombres</option><option value="comentarios">comentarios</option><option value="errores">errores</option><option value="seguridad">seguridad</option></select></label>
+      <label>Origen <select data-filtro="o"><option value="">todos</option><option value="ruff">ruff</option><option value="bandit">bandit</option><option value="ia">ia</option></select></label>
+    </div>
+    <div class="grid">
+<article class="card g-alta" data-g="alta" data-c="seguridad" data-o="bandit">
+  <header>
+    <span class="badge b-alta">Importante</span>
+    <span class="chip">seguridad</span>
+    <span class="chip chip-o">bandit</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 3</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>La contraseña &#x27;1234&#x27; esta escrita directamente en el codigo, en la variable password. Ademas es una contraseña muy facil de adivinar y la variable no se usa en ninguna parte.</p>
+  <h4>Por qué importa</h4><p>Cualquiera que vea el archivo (o el repositorio si lo subes a internet) conoce la contraseña. Aunque la borres despues, puede quedar en el historial.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>password = &#x27;1234&#x27;</code></pre></div>
+    <div><h4>Después</h4><pre><code>import os
+
+password = os.environ.get(&#x27;APP_PASSWORD&#x27;)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Guarda las claves fuera del codigo, por ejemplo en <span class="gl" tabindex="0" data-tip="Valores guardados fuera del codigo, en tu sistema, ideales para claves y secretos.">variables de entorno</span> (os.environ) o en un archivo .env que no se sube al repositorio. Si la variable no se usa, simplemente borrala. <span class="tool">(B105)</span></p>
+</article>
+<article class="card g-alta" data-g="alta" data-c="errores" data-o="ia">
+  <header>
+    <span class="badge b-alta">Importante</span>
+    <span class="chip">errores</span>
+    <span class="chip chip-o">ia</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 19</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>La media se calcula dividiendo entre len(datos). Si la lista llega vacia, len(datos) vale 0 y Python lanza <span class="gl" tabindex="0" data-tip="El error de Python al dividir entre cero.">ZeroDivisionError</span>, que rompe el programa.</p>
+  <h4>Por qué importa</h4><p>Una funcion debe comportarse bien con <span class="gl" tabindex="0" data-tip="Situaciones extremas: lista vacia, cero, texto en lugar de numero...">casos limite</span> como una lista vacia. Si no, el programa se cae en el momento menos esperado.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>media = total / len(datos)</code></pre></div>
+    <div><h4>Después</h4><pre><code>if not datos:
+    return []
+media = total / len(datos)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Antes de dividir, pregunta: puede el divisor ser cero? Piensa siempre en que pasa con listas vacias, textos vacios y el numero 0. </p>
+</article>
+<article class="card g-media" data-g="media" data-c="errores" data-o="ruff">
+  <header>
+    <span class="badge b-media">A mejorar</span>
+    <span class="chip">errores</span>
+    <span class="chip chip-o">ruff</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 17</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>El bloque <span class="gl" tabindex="0" data-tip="El bloque que decide que hacer cuando ocurre un error.">except</span> no indica que tipo de error espera y ademas solo hace pass, es decir, se traga el error en silencio. Bandit (B110) y ruff (S110) avisan de lo mismo. Ademas, si int(total) fallara, la variable valor no existiria y la linea print(valor, media) daria otro error. Por cierto, int(total) es innecesario porque total ya es un numero.</p>
+  <h4>Por qué importa</h4><p>Si algo falla, nadie se entera y el fallo real aparece mas tarde, en otro sitio, y es dificil de encontrar. Un <span class="gl" tabindex="0" data-tip="El bloque que decide que hacer cuando ocurre un error.">except</span> sin tipo tambien captura errores que no esperabas, como cuando pulsas Ctrl+C.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>try:
+    valor = int(total)
+except:
+    pass</code></pre></div>
+    <div><h4>Después</h4><pre><code>try:
+    valor = int(total)
+except (ValueError, OverflowError):
+    valor = 0  # valor por defecto si total no se puede convertir</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Captura solo el error concreto que esperas (por ejemplo ValueError) y decide que hacer: dar un valor por defecto, avisar con un mensaje o volver a lanzar el error. Nunca lo ignores sin decir por que. <span class="tool">(E722)</span></p>
+</article>
+<article class="card g-media" data-g="media" data-c="comentarios" data-o="ia">
+  <header>
+    <span class="badge b-media">A mejorar</span>
+    <span class="chip">comentarios</span>
+    <span class="chip chip-o">ia</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 1</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>El archivo no tiene cabecera: no explica que hace, para que sirve ni de que depende.</p>
+  <h4>Por qué importa</h4><p>Quien abra el archivo (tu yo del futuro incluido) tiene que leer todo el codigo para entender su proposito.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>import os
+
+password = &#x27;1234&#x27;</code></pre></div>
+    <div><h4>Después</h4><pre><code>&quot;&quot;&quot;Procesa una lista de numeros.
+
+Que hace: duplica los valores mayores que 10 y calcula la media.
+Para que sirve: ejemplo de practica para la revision de codigo.
+Depende de: solo de la libreria estandar de Python.
+&quot;&quot;&quot;</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Una cabecera es un texto entre triples comillas al principio del archivo. Con tres lineas (que hace, para que sirve, de que depende) basta. </p>
+</article>
+<article class="card g-baja" data-g="baja" data-c="errores" data-o="ruff">
+  <header>
+    <span class="badge b-baja">Detalle</span>
+    <span class="chip">errores</span>
+    <span class="chip chip-o">ruff</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 1</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>Se importa el modulo os pero nunca se usa en el archivo.</p>
+  <h4>Por qué importa</h4><p>Los imports sobrantes ensucian el codigo, confunden a quien lee y hacen pensar que el programa depende de algo que no necesita.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>import os</code></pre></div>
+    <div><h4>Después</h4><pre><code># (linea eliminada)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Importa solo lo que uses. Ruff puede quitarlo solo con el comando ruff check --fix. <span class="tool">(F401)</span></p>
+</article>
+<article class="card g-baja" data-g="baja" data-c="nombres" data-o="ia">
+  <header>
+    <span class="badge b-baja">Detalle</span>
+    <span class="chip">nombres</span>
+    <span class="chip chip-o">ia</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 6</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>La funcion se llama x, un nombre que no dice nada de lo que hace. Tambien el parametro datos y la variable r son vagos.</p>
+  <h4>Por qué importa</h4><p>Al leer una llamada como x(lista) nadie sabe que ocurre. Un buen nombre te ahorra leer el cuerpo de la funcion.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>def x(datos):
+    ...
+    for r in resultado:
+        print(r)</code></pre></div>
+    <div><h4>Después</h4><pre><code>def duplicar_mayores_de_diez(numeros):
+    ...
+    for numero in resultado:
+        print(numero)</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>Nombra las funciones con un verbo que explique la accion (calcular_media, duplicar_mayores) y usa minusculas con guiones bajos. </p>
+</article>
+<article class="card g-baja" data-g="baja" data-c="comentarios" data-o="ia">
+  <header>
+    <span class="badge b-baja">Detalle</span>
+    <span class="chip">comentarios</span>
+    <span class="chip chip-o">ia</span>
+    <span class="ubic">ejemplos/ejemplo_defectos.py · línea 6</span>
+    
+  </header>
+  <h4>Qué pasa</h4><p>La funcion tiene mas de 15 lineas y no tiene <span class="gl" tabindex="0" data-tip="Texto entre comillas triples al inicio de una funcion o archivo que explica que hace.">docstring</span> ni comentarios que expliquen sus tramos (acumular y duplicar, convertir, mostrar).</p>
+  <h4>Por qué importa</h4><p>Una funcion larga es mas facil de seguir si cada bloque tiene una nota breve y si un <span class="gl" tabindex="0" data-tip="Texto entre comillas triples al inicio de una funcion o archivo que explica que hace.">docstring</span> explica parametros y valor devuelto.</p>
+  <div class="antes-despues">
+    <div><h4>Antes</h4><pre><code>def x(datos):
+    total = 0
+    resultado = []</code></pre></div>
+    <div><h4>Después</h4><pre><code>def duplicar_mayores_de_diez(numeros):
+    &quot;&quot;&quot;Duplica los numeros mayores que 10 y muestra la media.
+
+    numeros: lista de numeros.
+    Devuelve: lista con los valores ya procesados.
+    &quot;&quot;&quot;
+    total = 0
+    resultado = []
+    # Sumamos y duplicamos los valores grandes
+    ...</code></pre></div>
+  </div>
+  <h4>Para aprender más</h4><p>El <span class="gl" tabindex="0" data-tip="Texto entre comillas triples al inicio de una funcion o archivo que explica que hace.">docstring</span> dice que hace la funcion, que recibe y que devuelve. Los comentarios dentro deben explicar el por que, no repetir lo que ya dice el codigo. </p>
+</article></div>
+  </div>
+</section>
+
+<section class="panel"><h2>🧭 Mejoras generales del proyecto</h2><ul><li>Añade una cabecera al archivo y un <span class="gl" tabindex="0" data-tip="Texto entre comillas triples al inicio de una funcion o archivo que explica que hace.">docstring</span> a la funcion.</li><li>Nunca escribas contraseñas en el codigo: usa <span class="gl" tabindex="0" data-tip="Valores guardados fuera del codigo, en tu sistema, ideales para claves y secretos.">variables de entorno</span>.</li><li>Gestiona los <span class="gl" tabindex="0" data-tip="Situaciones extremas: lista vacia, cero, texto en lugar de numero...">casos limite</span>, como una lista vacia, antes de dividir.</li><li>Captura errores concretos y decide siempre que hacer con ellos.</li><li>Pasa ruff y bandit con frecuencia para detectar estos avisos pronto.</li></ul></section>
+
+<footer class="animo"><p>Cada problema que arreglas es algo que ya no volverá a fallarte. Empieza por el primero: ¡puedes con ello!</p></footer>
+</main><script>
+const boton=document.getElementById('ver-todos'),todos=document.getElementById('todos');
+boton.addEventListener('click',()=>{const a=todos.classList.toggle('oculto');boton.setAttribute('aria-expanded',String(!a));});
+const filtros=[...document.querySelectorAll('[data-filtro]')];
+function aplicar(){const v=Object.fromEntries(filtros.map(f=>[f.dataset.filtro,f.value]));
+todos.querySelectorAll('.card').forEach(c=>{c.style.display=['g','c','o'].every(k=>!v[k]||c.dataset[k]===v[k])?'':'none';});}
+filtros.forEach(f=>f.addEventListener('change',aplicar));
+</script></body></html>

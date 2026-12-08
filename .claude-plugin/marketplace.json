@@ -1,0 +1,12 @@
+{
+  "name": "tutor-python-marketplace",
+  "description": "Marketplace local de prueba para el plugin tutor-python",
+  "owner": { "name": "Tutor Python" },
+  "plugins": [
+    {
+      "name": "tutor-python",
+      "source": "./marketplace/plugins/tutor-python",
+      "description": "Revisor de codigo Python didactico para principiantes"
+    }
+  ]
+}

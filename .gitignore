@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+informes/
+.atl/
+.ruff_cache/
+.claude/settings.local.json
